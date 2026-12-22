@@ -140,7 +140,7 @@ Usage:
 {{- $runner := $cfg.runner | default dict -}}
 {{- $maxRunners := ternary $runner.maxRunners $root.Values.runner.maxRunners (hasKey $runner "maxRunners") -}}
 {{- $engineRunnerHost := include "dagger-runners.engineRunnerHost" (dict "version" .engineVersion "mode" $engineMode "namespace" $root.Release.Namespace) -}}
-{{- $engineSocketPath := include "dagger-runners.engineSocketPath" .engineVersion -}}
+{{- $engineSocketPath := include "dagger-runners.engineSocketPath" .engineVersion }}
 ---
 apiVersion: actions.github.com/v1alpha1
 kind: AutoscalingRunnerSet
